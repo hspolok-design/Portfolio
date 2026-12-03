@@ -1,1441 +1,949 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Md Hamim Sheikh Polok | Transportation Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg-deep: #0a0e17;
-    --bg-card: rgba(16, 24, 40, 0.72);
-    --accent: #3b82f6;
-    --accent-2: #06b6d4;
-    --accent-glow: rgba(59, 130, 246, 0.35);
-    --text: #e8eef7;
-    --text-muted: #94a3b8;
-    --border: rgba(148, 163, 184, 0.12);
-    --success: #34d399;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: 'Outfit', system-ui, sans-serif;
-    background: var(--bg-deep);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* Animated mesh gradient background */
-  .bg-mesh {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59, 130, 246, 0.18), transparent),
-      radial-gradient(ellipse 70% 50% at 80% 20%, rgba(6, 182, 212, 0.12), transparent),
-      radial-gradient(ellipse 60% 40% at 50% 80%, rgba(99, 102, 241, 0.1), transparent),
-      var(--bg-deep);
-  }
-
- /* Safely Contained Sci-Fi Grid */
-  .grid-wrapper {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    perspective: 800px;
-    overflow: hidden;
-    pointer-events: none; /* Prevents grid from blocking clicks */
-  }
-
-  .bg-grid {
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    left: -50%;
-    top: -10%;
-    background-image:
-      linear-gradient(rgba(6, 182, 212, 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(6, 182, 212, 0.3) 1px, transparent 1px);
-    background-size: 60px 60px;
-    transform: rotateX(60deg);
-    animation: gridMove 3s linear infinite;
-    /* Fades the grid into the horizon */
-    mask-image: linear-gradient(to top, black 10%, transparent 60%); 
-  }
-
-  @keyframes gridMove {
-    0% { transform: rotateX(60deg) translateY(0); }
-    100% { transform: rotateX(60deg) translateY(60px); } /* Must match background-size */
-  }
-	
- /* Ambient Floating Network */
-  .ambient-network {
-    position: fixed;
-    inset: -10%;
-    width: 120%;
-    height: 120%;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.4; /* Lowered overall container visibility */
-    animation: driftNetwork 30s linear infinite alternate;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  }
-
-  @keyframes driftNetwork {
-    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-    100% { transform: translate(-3%, -3%) scale(1.05) rotate(2deg); }
-  }
-
-  .ambient-network line {
-    stroke: rgba(148, 163, 184, 0.06); /* Barely visible connecting lines */
-    stroke-width: 1.5;
-  }
-
-  .ambient-network circle {
-    fill: rgba(6, 182, 212, 0.25); /* Faint cyan */
-    transform-origin: center;
-    transform-box: fill-box;
-  }
-
-  .ambient-network circle:nth-child(even) {
-    fill: rgba(59, 130, 246, 0.25); /* Faint blue */
-  }
-
-  .ambient-network .node-pulse { animation: ambientPulse 4s ease-in-out infinite; }
-  .ambient-network .node-pulse-2 { animation: ambientPulse 4s ease-in-out infinite 1.5s; }
-  .ambient-network .node-pulse-3 { animation: ambientPulse 4s ease-in-out infinite 3s; }
-
-  @keyframes ambientPulse {
-    0%, 100% { transform: scale(1); opacity: 0.15; } /* Very dim at rest */
-    50% { transform: scale(1.5); opacity: 0.5; } /* Soft, muted glow at peak */
-  }
-
-  /* Floating orbs */
-  .orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.4;
-    z-index: -1;
-    animation: float 18s ease-in-out infinite;
-  }
-  .orb-1 {
-    width: 420px; height: 420px;
-    background: var(--accent);
-    top: -10%; left: -5%;
-  }
-  .orb-2 {
-    width: 320px; height: 320px;
-    background: var(--accent-2);
-    bottom: 10%; right: -8%;
-    animation-delay: -6s;
-  }
-  .orb-3 {
-    width: 280px; height: 280px;
-    background: #6366f1;
-    top: 45%; left: 55%;
-    animation-delay: -12s;
-    opacity: 0.25;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(30px, -40px) scale(1.05); }
-    66% { transform: translate(-20px, 20px) scale(0.95); }
-  }
-
-  /* Navigation */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    backdrop-filter: blur(16px);
-    background: rgba(10, 14, 23, 0.65);
-    border-bottom: 1px solid var(--border);
-    transition: padding 0.3s, background 0.3s;
-  }
-
-  nav.scrolled {
-    padding: 0.7rem 2rem;
-    background: rgba(10, 14, 23, 0.9);
-  }
-
-  .logo {
-    font-weight: 750;
-    font-size: 1.15rem;
-    letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #fff, var(--accent-2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .logo-img{
-    height: 32px;
-    width: auto;
-    display: block;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: color 0.25s;
-    position: relative;
-  }
-
-  /* Mobile nav toggle */
-  .nav-toggle{
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    z-index: 110;
-    position: relative;
-  }
-  .nav-toggle span{
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--text);
-    margin: 5px 0;
-    border-radius: 2px;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
-  .nav-toggle.active span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
-  .nav-toggle.active span:nth-child(2){ opacity: 0; }
-  .nav-toggle.active span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
-
-  .nav-backdrop{
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 8, 14, 0.55);
-    backdrop-filter: blur(2px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    z-index: 90;
-  }
-  .nav-backdrop.open{ opacity: 1; pointer-events: auto; }
-
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -4px; left: 0;
-    width: 0; height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    transition: width 0.3s;
-  }
-
-  .nav-links a:hover {
-    color: var(--text);
-  }
-
-  .nav-links a:hover::after {
-    width: 100%;
-  }
-
-  /* Hero */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6rem 2rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-inner {
-    max-width: 1100px;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .photo-wrap {
-    position: relative;
-    justify-self: center;
-  }
-
-  .photo-glow{
-    position: absolute;
-    inset: -46px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--accent-glow), transparent 70%);
-    filter: blur(28px);
-    opacity: 0.75;
-    z-index: 0;
-    pointer-events: none;
-    animation: pulseGlow 4.5s ease-in-out infinite;
-  }
-
-  @keyframes pulseGlow {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50% { opacity: 0.9; transform: scale(1.08); }
-  }
-
-  .photo-ring-dash{
-    position: absolute;
-    inset: -26px;
-    border-radius: 50%;
-    border: 1.5px dashed rgba(148, 163, 184, 0.35);
-    animation: spinSlow 40s linear infinite;
-    z-index: 0;
-  }
-
-  @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-  .photo-ring {
-    position: absolute;
-    inset: -12px;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, var(--accent), var(--accent-2), #6366f1, var(--accent));
-    animation: spin 8s linear infinite;
-    opacity: 0.7;
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
-  .photo-ring::after {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border-radius: 50%;
-    background: var(--bg-deep);
-  }
-
-  .photo {
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: top center;
-    position: relative;
-    z-index: 1;
-    border: 4px solid rgba(255,255,255,0.08);
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-    transition: transform 0.6s cubic-bezier(0.16,0.8,0.24,1), filter 0.6s ease, box-shadow 0.6s ease;
-  }
-
-  .photo-wrap:hover .photo{
-    transform: scale(1.045);
-    filter: saturate(1.15) brightness(1.03);
-    box-shadow: 0 30px 60px -14px rgba(59, 130, 246, 0.45);
-  }
-
-  /* Network dot-matrix accent (replaces floating text chips) */
-  .network-bg {
-    position: absolute;
-    top: -8%; right: -8%;
-    width: 620px; height: 620px;
-    z-index: 0;
-    opacity: 0.5;
-    pointer-events: none;
-  }
-  .network-bg circle{ fill: var(--accent-2); }
-  .network-bg .n2{ fill: var(--accent); }
-  .network-bg line{ stroke: rgba(148, 163, 184, 0.22); stroke-width: 1; }
-  .network-bg .pulse{
-    animation: netPulse 3.6s ease-in-out infinite;
-    transform-origin: center;
-  }
-  .network-bg .pulse2{ animation-delay: 1.2s; }
-  .network-bg .pulse3{ animation-delay: 2.2s; }
-  @keyframes netPulse{
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.4); }
-  }
-  @media (max-width: 860px){
-    .network-bg{ width: 420px; height: 420px; opacity: 0.35; }
-  }
-
-  .hero-content h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.1rem, 5vw, 3.1rem);
-    font-weight: 700;
-    line-height: 1.10;
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.02em;
-  }
-
-  .hero-content h1 span {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .tagline {
-    font-size: 1.15rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    font-weight: 300;
-  }
-
-  .typing {
-    display: inline-block;
-    border-right: 2px solid var(--accent-2);
-    animation: blink 0.8s step-end infinite;
-    min-height: 1.4em;
-  }
-
-  @keyframes blink {
-    50% { border-color: transparent; }
-  }
-
-  .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 2rem;
-  }
-
-  .badge {
-    padding: 0.35rem 0.9rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 500;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    color: #93c5fd;
-  }
-
-  .cta-row {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.85rem 1.6rem;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: none;
-    cursor: pointer;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), #2563eb);
-    color: white;
-    box-shadow: 0 8px 24px var(--accent-glow);
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px var(--accent-glow);
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-
-  .btn-ghost:hover {
-    background: rgba(255,255,255,0.05);
-    border-color: rgba(148, 163, 184, 0.3);
-  }
-/* Scrolling News Ticker */
-  .news-ticker {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: rgba(10, 14, 23, 0.85);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.05);
-    display: flex;
-    align-items: center;
-    height: 46px;
-    overflow: hidden;
-    z-index: 10;
-    backdrop-filter: blur(8px);
-  }
-
-  .ticker-label {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: white;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    padding: 0 1.5rem;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-    position: relative;
-    z-index: 2;
-    box-shadow: 8px 0 20px rgba(0,0,0,0.6);
-  }
-
-  .ticker-track {
-    display: flex;
-    width: max-content;
-    animation: tickerScroll 35s linear infinite;
-  }
-
-  /* Pauses the scrolling when someone hovers over it to read */
-  .news-ticker:hover .ticker-track {
-    animation-play-state: paused;
-  }
-
-  .ticker-content {
-    display: flex;
-    padding-left: 2rem;
-  }
-
-  .ticker-item {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-right: 3rem;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .ticker-item::after {
-    content: '•';
-    color: var(--accent-2);
-    margin-left: 3rem;
-    opacity: 0.5;
-  }
-
-  .ticker-item strong {
-    color: var(--text);
-    font-weight: 600;
-    margin-right: 6px;
-  }
-
-  @keyframes tickerScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  
-  @media (max-width: 860px) {
-    /* Ultra-compact mobile ticker */
-    .news-ticker { 
-      height: 40px; 
-    }
-    .ticker-label { 
-      padding: 0 0.5rem; 
-       font-size: 0.75rem; 
-		letter-spacing: 0.03em;
- 
-    }
-    .ticker-item { 
-      font-size: 0.95rem; 
-      margin-right: 2rem; 
-    }
-    .ticker-item::after {
-      margin-left: 2rem;
-    }
-/* Maximum vertical compression for mobile */
-    .hero {
-      min-height: 100svh;
-      padding: 4.5rem 1rem 2.5rem; /* Tighter top/bottom padding */
-    }
-    .hero-inner {
-      grid-template-columns: 1fr;
-      text-align: center;
-      gap: 1rem; /* Reduced gap */
-    }
-    .photo-wrap { order: -1; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Hamim Sheikh Polok | Transportation Engineering Researcher</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    /* Shrink photo slightly more */
-    .photo { width: 145px; height: 145px; border-width: 3px; } 
-    
-    /* Shrink typography and margins */
-    .hero-content h1 {
-      font-size: 2.1rem;
-      margin-bottom: 0.2rem;
-    }
-    .tagline {
-      font-size: 1rem;
-      margin-bottom: 1rem;
-    }
-    
-    /* Compress badges to prevent them from taking up 4 lines */
-    .hero-badges {
-      justify-content: center;
-      gap: 0.35rem;
-      margin-bottom: 1rem;
-    }
-    .badge {
-      padding: 0.25rem 0.6rem;
-      font-size: 0.65rem;
-    }
-    
-    /* Compress buttons */
-    .btn {
-      padding: 0.7rem 1.2rem;
-      font-size: 0.85rem;
-    }
+    <style>
+        :root {
+            --bg-base: #0b0f19;
+            --bg-card: rgba(18, 24, 38, 0.75);
+            --bg-card-hover: rgba(26, 35, 54, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-highlight: rgba(14, 165, 233, 0.3);
+            
+            --accent-cyan: #0ea5e9;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-indigo: #6366f1;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-code: 'Fira Code', monospace;
+        }
 
-    /* ... keep your existing ultra-compact mobile ticker CSS below this! */
-	  
-  }
-  /* Sections */
-  section {
-    padding: 5.5rem 2rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-  .section-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-2);
-    margin-bottom: 0.6rem;
-  }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-    font-weight: 700;
-    margin-bottom: 1.25rem;
-    letter-spacing: -0.02em;
-  }
+        /* Animated Transportation Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
 
-  .section-intro {
-    color: var(--text-muted);
-    max-width: 620px;
-    margin-bottom: 2.5rem;
-    font-size: 1.05rem;
-  }
+        /* Background Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
 
-  /* Cards */
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 1.75rem;
-    backdrop-filter: blur(12px);
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
-  }
+        /* Layout & Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
 
-  .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px -15px rgba(0,0,0,0.4);
-    border-color: rgba(59, 130, 246, 0.25);
-  }
+        section {
+            padding: 90px 0;
+            position: relative;
+        }
 
-  /* About */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 2rem;
-  }
+        /* Navigation Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(11, 15, 25, 0.8);
+            border-bottom: 1px solid var(--border-color);
+        }
 
-  .about-text p {
-    margin-bottom: 1.1rem;
-    color: var(--text-muted);
-  }
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
 
-  .about-text p strong {
-    color: var(--text);
-    font-weight: 600;
-  }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
 
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
+        .logo span {
+            color: var(--accent-cyan);
+        }
 
-  .stat {
-    text-align: center;
-    padding: 1.4rem 1rem;
-  }
+        .logo-badge {
+            font-size: 0.7rem;
+            background: rgba(14, 165, 233, 0.15);
+            color: var(--accent-cyan);
+            padding: 3px 8px;
+            border-radius: 20px;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            font-family: var(--font-code);
+        }
 
-  .stat-num {
-    font-size: 2rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1.2;
-  }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
 
-  .stat-label {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-  }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
 
-  /* Timeline / Education & Experience */
-  .timeline {
-    position: relative;
-    padding-left: 2rem;
-  }
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
 
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0.5rem; bottom: 0.5rem;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
-  }
+        .btn-contact {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+        }
 
-  .timeline-item {
-    position: relative;
-    margin-bottom: 2.2rem;
-    padding-left: 1.5rem;
-  }
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+        }
 
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -2rem; top: 0.45rem;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
-    transform: translateX(-5px);
-  }
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+        }
 
-  .timeline-item:last-child {
-    margin-bottom: 0;
-  }
+        .hero-content {
+            max-width: 800px;
+        }
 
-  .tl-date {
-    font-size: 0.8rem;
-    color: var(--accent-2);
-    font-weight: 500;
-    margin-bottom: 0.25rem;
-  }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent-emerald);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            font-family: var(--font-code);
+        }
 
-  .tl-title {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 0.2rem;
-  }
+        .hero-tag i {
+            font-size: 0.75rem;
+            animation: pulse 2s infinite;
+        }
 
-  .tl-org {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    margin-bottom: 0.6rem;
-  }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
 
-  .tl-desc {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-  }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-  .tl-desc ul {
-    margin-top: 0.5rem;
-    padding-left: 1.1rem;
-  }
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
 
-  .tl-desc li {
-    margin-bottom: 0.35rem;
-  }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            line-height: 1.7;
+        }
 
-  /* Research cards */
-  .research-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-  }
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
 
-  .research-card .rc-tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent-2);
-    margin-bottom: 0.6rem;
-  }
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: #000;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
 
-  .research-card h3 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 0.6rem;
-    line-height: 1.35;
-  }
+        .btn-primary:hover {
+            background: #38bdf8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+        }
 
-  .research-card p {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-  }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
 
-  /* Skills */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.25rem;
-  }
+        .btn-outline:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(14, 165, 233, 0.05);
+            color: var(--accent-cyan);
+        }
 
-  .skill-group h4 {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--accent-2);
-    margin-bottom: 0.85rem;
-    letter-spacing: 0.04em;
-  }
+        /* Section Headings */
+        .section-header {
+            margin-bottom: 48px;
+        }
 
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
+        .section-subtitle {
+            font-family: var(--font-code);
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
 
-  .skill-tag {
-    padding: 0.4rem 0.85rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    transition: background 0.25s, border-color 0.25s;
-  }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
 
-  .skill-tag:hover {
-    background: rgba(59, 130, 246, 0.12);
-    border-color: rgba(59, 130, 246, 0.3);
-  }
+        /* Cards & Glassmorphism */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
 
-  /* Goals */
-  .goals-list {
-    display: grid;
-    gap: 1.25rem;
-  }
+        .glass-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-highlight);
+            transform: translateY(-4px);
+        }
 
-  .goal-item {
-    display: flex;
-    gap: 1.25rem;
-    align-items: flex-start;
-  }
+        /* Research Interest Badges */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
 
-  .goal-icon {
-    flex-shrink: 0;
-    width: 48px; height: 48px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(6,182,212,0.15));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-  }
+        .interest-card {
+            position: relative;
+            overflow: hidden;
+        }
 
-  .goal-item h4 {
-    font-size: 1.05rem;
-    margin-bottom: 0.3rem;
-  }
+        .interest-card i {
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+        }
 
-  .goal-item p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-  }
+        .interest-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
 
-  /* Contact */
-  .contact-section {
-    text-align: center;
-  }
+        .interest-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
 
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
+        /* Publication Timeline & Cards */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
 
-  .contact-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 1rem 1.5rem;
-    border-radius: 14px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s;
-  }
+        .pub-card {
+            border-left: 3px solid var(--accent-cyan);
+        }
 
-  .contact-link:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px -10px var(--accent-glow);
-  }
+        .pub-status {
+            display: inline-block;
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
 
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 2.5rem 2rem;
-    border-top: 1px solid var(--border);
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
+        .status-published {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
 
-  /* Reveal animations */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+        .status-review {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+        .status-prep {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent-indigo);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
 
-  /* Mobile */
-  @media (max-width: 860px) {
-    .hero-inner {
-      grid-template-columns: 1fr;
-      text-align: center;
-      gap: 2.5rem;
-    }
-    .photo-wrap { order: -1; }
-    .photo { width: 220px; height: 220px; }
-    .hero-badges, .cta-row { justify-content: center; }
-    .about-grid { grid-template-columns: 1fr; }
+        .status-conf {
+            background: rgba(14, 165, 233, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
 
-    .nav-toggle{ display: block; }
+        .pub-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
 
-    .nav-links{
-      display: flex;
-      position: fixed;
-      top: 0; right: 0;
-      height: 100vh;
-      width: min(78vw, 320px);
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 1.7rem;
-      padding: 2rem 2.4rem;
-      margin: 0;
-      background: rgba(10, 14, 23, 0.97);
-      border-left: 1px solid var(--border);
-      backdrop-filter: blur(18px);
-      transform: translateX(100%);
-      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 105;
-    }
-    .nav-links.open{ transform: translateX(0); }
-    .nav-links li{ width: 100%; }
-    .nav-links a{ font-size: 1.05rem; }
+        .pub-authors {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
 
-    .network-bg{ opacity: 0.25; }
-  }
+        .pub-authors strong {
+            color: var(--text-primary);
+            text-decoration: underline;
+            text-decoration-color: var(--accent-cyan);
+        }
 
-  @media (max-width: 520px) {
-    section { padding: 4rem 1.25rem; }
-    .stats { grid-template-columns: 1fr 1fr; }
-  }
-</style>
+        .pub-venue {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Education & Experience Split */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 32px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 20px;
+            bottom: -24px;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-date {
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 4px;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .timeline-sub {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-detail {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Skills Matrix */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-cat h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-family: var(--font-code);
+            transition: all 0.2s ease;
+        }
+
+        .tag:hover {
+            border-color: var(--accent-cyan);
+            color: var(--text-primary);
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            transition: color 0.2s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Responsive Mobile Layout */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.25rem; }
+            .nav-links { display: none; }
+            section { padding: 60px 0; }
+        }
+    </style>
 </head>
 <body>
-  <div class="bg-mesh"></div>
-  <div class="grid-wrapper">
-    <div class="bg-grid"></div>
-  </div>
-  <div class="data-streams"></div>
-  <div class="ambient-network">
-    <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <!-- Network Links (Routes) -->
-      <g>
-        <line x1="150" y1="200" x2="350" y2="150" />
-        <line x1="350" y1="150" x2="600" y2="300" />
-        <line x1="600" y1="300" x2="850" y2="250" />
-        <line x1="350" y1="150" x2="450" y2="50" />
-        <line x1="600" y1="300" x2="500" y2="650" />
-        <line x1="500" y1="650" x2="250" y2="750" />
-        <line x1="500" y1="650" x2="750" y2="850" />
-        <line x1="750" y1="850" x2="900" y2="600" />
-        <line x1="850" y1="250" x2="900" y2="600" />
-        <line x1="150" y1="200" x2="100" y2="500" />
-        <line x1="100" y1="500" x2="250" y2="750" />
-        <line x1="100" y1="500" x2="500" y2="650" />
-      </g>
-      <!-- Network Nodes (Hubs) -->
-      <g>
-        <circle cx="150" cy="200" r="5" class="node-pulse" />
-        <circle cx="350" cy="150" r="7" class="node-pulse-2" />
-        <circle cx="600" cy="300" r="6" class="node-pulse-3" />
-        <circle cx="850" cy="250" r="5" class="node-pulse" />
-        <circle cx="450" cy="50"  r="6" class="node-pulse-2" />
-        <circle cx="500" cy="650" r="8" class="node-pulse" />
-        <circle cx="250" cy="750" r="5" class="node-pulse-3" />
-        <circle cx="750" cy="850" r="6" class="node-pulse-2" />
-        <circle cx="900" cy="600" r="5" class="node-pulse" />
-        <circle cx="100" cy="500" r="6" class="node-pulse-3" />
-      </g>
-    </svg>
-  </div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
 
-  <nav id="nav">
-    <div class="logo">
-	<div class="nav-name"><span class="nav-dot"></span>M. H. S. POLOK</div>
-</div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#goals">Goals</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <!-- Background Transportation Node Network Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="grid-overlay"></div>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+    <!-- Navigation Bar -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                M. H. S. POLOK <span>.</span>
+                <span class="logo-badge">BUET TRANSPO</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#experience">Research & Exp</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#references">References</a></li>
+            </ul>
+            <a href="mailto:hamimsheikhpolok@gmail.com" class="btn-contact">Contact Me</a>
+        </div>
+    </header>
 
-  <div class="nav-backdrop" id="navBackdrop"></div>
+    <!-- Main Content -->
+    <main class="container">
 
-  <!-- HERO -->
-  <header class="hero">
-    <svg class="network-bg" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
-      <line x1="80" y1="120" x2="260" y2="60"/>
-      <line x1="260" y1="60" x2="460" y2="140"/>
-      <line x1="460" y1="140" x2="580" y2="90"/>
-      <line x1="80" y1="120" x2="180" y2="280"/>
-      <line x1="180" y1="280" x2="260" y2="60"/>
-      <line x1="180" y1="280" x2="360" y2="330"/>
-      <line x1="360" y1="330" x2="460" y2="140"/>
-      <line x1="360" y1="330" x2="420" y2="470"/>
-      <line x1="420" y1="470" x2="560" y2="420"/>
-      <line x1="560" y1="420" x2="580" y2="90"/>
-      <circle class="pulse" cx="80" cy="120" r="5"/>
-      <circle class="n2 pulse2" cx="260" cy="60" r="4"/>
-      <circle class="pulse3" cx="460" cy="140" r="5"/>
-      <circle class="n2" cx="580" cy="90" r="4"/>
-      <circle cx="180" cy="280" r="4"/>
-      <circle class="n2 pulse2" cx="360" cy="330" r="5"/>
-      <circle class="pulse3" cx="420" cy="470" r="4"/>
-      <circle cx="560" cy="420" r="4"/>
-    </svg>
-    <div class="hero-inner">
-      <div class="photo-wrap">
-        <div class="photo-glow"></div>
-        <div class="photo-ring-dash"></div>
-        <div class="photo-ring"></div>
-        <img class="photo" src="assets/Picsart_26-04-17_14-52-39-318.jpg" alt="Md Hamim Sheikh Polok">
-      </div>
-      <div class="hero-content">
-        <h1>Md Hamim Sheikh Polok</span></h1>
-        <p class="tagline">
-          <span class="typing" id="typing"></span>
-        </p>
-        <div class="hero-badges">
-          <span class="badge">Teaching Assistant · BUET</span>
-          <span class="badge">M.Sc. Transportation Engineering</span>
-	<span class="badge">Transportation Planning</span>
-	<span class="badge">Sustainable Mobility</span>
-	<span class="badge">Freight & Logistics</span>
-	<span class="badge">Transport Policy</span>
-	<span class="badge">Econometric Modeling</span>
-        </div>
-        <div class="cta-row">
-          <a href="#contact" class="btn btn-primary">Get in Touch</a>
-          <a href="#research" class="btn btn-ghost">View Research</a>
-        </div>
-      </div>
-    </div>
-	  <!-- Paste this just above the </header> tag -->
-    <div class="news-ticker">
-      <div class="ticker-label">LATEST UPDATES</div>
-      <div class="ticker-track">
-        
-        <!-- Content Block 1 -->
-        <div class="ticker-content">
-          <span class="ticker-item"><strong>Status:</strong> Currently serving as Teaching Assistant at BUET Dept. of Civil Engineering</span>
-          <span class="ticker-item"><strong>Focus:</strong> Advancing methodologies in Freight Trip Generation and Sustainable Mobility</span>
-        </div>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <i class="fa-solid fa-circle"></i> PhD Applicant | USA & Australia Target
+                </div>
+                <h1>Md Hamim Sheikh Polok</h1>
+                <h2>Transportation Engineering Researcher</h2>
+                <p>
+                    M.Sc. Researcher at <strong>BUET</strong> specializing in travel demand modeling, urban freight trip generation (FTG), discrete choice econometrics, and resilient transportation network accessibility.
+                </p>
+                <div class="hero-actions">
+                    <a href="#publications" class="btn-primary">
+                        <i class="fa-solid fa-book-bookmark"></i> View Publications
+                    </a>
+                    <a href="mailto:hamimsheikhpolok@gmail.com" class="btn-outline">
+                        <i class="fa-solid fa-envelope"></i> Get in Touch
+                    </a>
+                </div>
+            </div>
+        </section>
 
-        <!-- Content Block 2 (Exact Duplicate for Seamless Looping) -->
-        <div class="ticker-content" aria-hidden="true">
-          <span class="ticker-item"><strong>Status:</strong> Currently serving as Teaching Assistant at BUET Dept. of Civil Engineering</span>
-          <span class="ticker-item"><strong>Focus:</strong> Advancing methodologies in Freight Trip Generation and Sustainable Mobility</span>
-        </div>
+        <!-- About & Research Statement -->
+        <section id="about">
+            <div class="section-header">
+                <div class="section-subtitle">// Overview</div>
+                <h2 class="section-title">Research Vision & Focus</h2>
+            </div>
+            <div class="glass-card">
+                <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 24px;">
+                    My career goal is to conduct cutting-edge research on urban mobility and freight transportation modeling where evidence-based decisions are needed most. I aim to bridge advanced econometric frameworks and spatial data analytics to inform sustainable infrastructure planning in rapidly growing megacities.
+                </p>
+                <div class="interests-grid">
+                    <div class="interest-card">
+                        <i class="fa-solid fa-route"></i>
+                        <h3>Travel Demand Modeling</h3>
+                        <p>Discrete choice econometrics (MNL, Mixed Logit, HCM), travel behavior analysis, and OD pattern estimation.</p>
+                    </div>
+                    <div class="interest-card">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                        <h3>Urban Freight & Logistics</h3>
+                        <p>Establishment-level freight trip generation (FTG) modeling, intra-regional goods movement, and supply chain logistics.</p>
+                    </div>
+                    <div class="interest-card">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <h3>Spatial Access & Resilience</h3>
+                        <p>GIS network routing (OSRM), flood vulnerability assessment for emergency services, and equity access modeling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-      </div>
-    </div>
-  </header> <!-- This is your existing closing header tag -->
-  </header>
+        <!-- Publications -->
+        <section id="publications">
+            <div class="section-header">
+                <div class="section-subtitle">// Academic Output</div>
+                <h2 class="section-title">Publications & Manuscripts</h2>
+            </div>
+            <div class="pub-list">
+                
+                <!-- Published Paper -->
+                <div class="glass-card pub-card">
+                    <span class="pub-status status-published">Journal Article — Published (2026)</span>
+                    <h3 class="pub-title">Beyond accident occurrence: Modeling casualty, fatality, and vessel sinking outcomes in Bangladesh's inland waterway transport</h3>
+                    <p class="pub-authors">Rahman, S. S., Islam, M. R., Mahamud, S., Rahman, T., Kundu, A., Jothy, S. F. N., <strong>Polok, M. H. S.</strong>, Khan, M. R., & Karim, M. J.</p>
+                    <p class="pub-venue">Transportation Engineering (Elsevier), Vol. 19, 100470 | DOI: 10.1016/j.treng.2026.100470</p>
+                </div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="reveal">
-      <p class="section-label">About Me</p>
-      <h2 class="section-title">Bridging research and real-world mobility</h2>
-    </div>
-    <div class="about-grid reveal">
-      <div class="about-text">
-        <p>
-          I am a civil and transportation engineer and Teaching Assistant at the Department of Civil Engineering, Bangladesh University of Engineering and Technology (BUET). My work sits at the intersection of <strong>travel demand modeling</strong>, <strong>freight trip generation</strong>, and <strong>sustainable urban mobility</strong>—with a strong emphasis on turning field data and statistical insight into decisions that improve how cities move.
-        </p>
-        <p>
-          I completed my B.Sc. in Civil Engineering at Gopalganj Science and Technology University (CGPA 3.53/4.00), with a major in Transportation and a minor in Environment. My undergraduate thesis developed a traditional travel demand model for Khulna Metropolitan City through extensive field surveys, stakeholder engagement, and statistical analysis. That experience shaped my current M.Sc. research at BUET on freight trip generation models and environmentally responsible freight and urban transport planning.
-        </p>
-        <p>
-          Beyond academic research, I contribute to collaborative work on emergency response accessibility in mixed-traffic megacities, hybrid choice modeling in transportation, and curriculum benchmarking for civil engineering programs—always with an eye toward practical, policy-relevant outcomes.
-        </p>
-      </div>
-      <div class="stats">
-        <div class="card stat">
-          <div class="stat-num">3.53</div>
-          <div class="stat-label">B.Sc. CGPA / 4.00 <br> 1st Position out of 64 </div>
-        </div>
-        <div class="card stat">
-          <div class="stat-num">5.00</div>
-          <div class="stat-label">HSC & SSC GPA <br> Secured Board Stipend for Outstanding SSC performance </div>
-        </div>
-        <div class="card stat">
-          <div class="stat-num">BUET</div>
-          <div class="stat-label">Ongoing M.Sc. in Transportation Engineering <br> Teaching Assistant Role Since December 2025</div>
-        </div>
-        <div class="card stat">
-          <div class="stat-num">Khulna</div>
-          <div class="stat-label">Born & Raised <br>A City that I hold in my Heart <br> Based in Bangladesh</div>
-        </div>
-      </div>
-    </div>
-  </section>
+                <!-- Under Review -->
+                <div class="glass-card pub-card" style="border-left-color: var(--accent-amber);">
+                    <span class="pub-status status-review">Under Review</span>
+                    <h3 class="pub-title">Structural sensitivity in data-constrained travel-demand models: Separating trip totals from ward-level OD patterns in Khulna, Bangladesh</h3>
+                    <p class="pub-authors"><strong>Polok, M. H. S.</strong>, Islam, M. R., & Ghosh, S.</p>
+                    <p class="pub-venue">Submitted to Transportation Research Interdisciplinary Perspectives (TRIP-D-26-01924)</p>
+                </div>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="reveal">
-      <p class="section-label">Education</p>
-      <h2 class="section-title">Academic foundation</h2>
-      <p class="section-intro">A continuous path from strong secondary science results through a focused civil engineering degree to specialized graduate work in transportation at Bangladesh’s leading engineering university.</p>
-    </div>
-    <div class="timeline reveal">
-      <div class="timeline-item">
-        <div class="tl-date">Ongoing</div>
-        <div class="tl-title">Master of Science (M.Sc.) in Transportation Engineering</div>
-        <div class="tl-org">Bangladesh University of Engineering and Technology (BUET)</div>
-        <div class="tl-desc">
-          Research focus: Freight Trip Generation (FTG) models and sustainable transportation. Advancing specialized knowledge in freight demand modeling, sustainable mobility strategies, and data-driven transportation planning.
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="tl-date">Completed · CGPA 3.53 / 4.00</div>
-        <div class="tl-title">Bachelor of Science (B.Sc.) in Civil Engineering</div>
-        <div class="tl-org">Gopalganj Science and Technology University (GSTU), Gopalganj</div>
-        <div class="tl-desc">
-          Major: Transportation · Minor: Environment · Duration: 4 years. Undergraduate thesis: “Development of a Traditional Travel Demand Model in Khulna Metropolitan City”—field surveys, stakeholder consultations, data collection, statistical analysis, and modeling.
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="tl-date">2017 · GPA 5.00 / 5.00</div>
-        <div class="tl-title">Higher Secondary Certificate (HSC) – Science</div>
-        <div class="tl-org">Govt. M. M. City College, Khulna · Board: Jessore</div>
-      </div>
-      <div class="timeline-item">
-        <div class="tl-date">2015 · GPA 5.00 / 5.00</div>
-        <div class="tl-title">Secondary School Certificate (SSC) – Science</div>
-        <div class="tl-org">H. R. H. Prince Aga Khan Secondary School, Khulna · Board: Jessore</div>
-      </div>
-    </div>
-  </section>
+                <!-- In Preparation -->
+                <div class="glass-card pub-card" style="border-left-color: var(--accent-indigo);">
+                    <span class="pub-status status-prep">In Preparation</span>
+                    <h3 class="pub-title">Modeling loss of road access to hospitals in Dhaka under contrasting flood scenarios: Critical links and area-level wealth gradients</h3>
+                    <p class="pub-authors"><strong>Polok, M. H. S.</strong> et al.</p>
+                    <p class="pub-venue">Target Journal: Journal of Transport Geography</p>
+                </div>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="reveal">
-      <p class="section-label">Professional Experience</p>
-      <h2 class="section-title">Teaching, research & collaboration</h2>
-    </div>
-    <div class="timeline reveal">
-      <div class="timeline-item">
-        <div class="tl-date">December 2025 – Present</div>
-        <div class="tl-title">Teaching Assistant</div>
-        <div class="tl-org">Department of Civil Engineering · Bangladesh University of Engineering and Technology (BUET)</div>
-        <div class="tl-desc">
-          <ul>
-            <li>Supporting undergraduate and postgraduate teaching activities within the Civil Engineering Department while contributing to academic and research initiatives.</li>
-            <li>Engaged in advanced research on freight trip generation (FTG) models—data collection, analysis, and modeling techniques that inform sustainable freight and urban transportation planning.</li>
-            <li>Collaborating with faculty and researchers on transportation engineering topics that bridge academic knowledge with practical infrastructure and mobility solutions.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="tl-date">Collaborative research & academic projects</div>
-        <div class="tl-title">Research Collaborator & Curriculum Benchmarking</div>
-        <div class="tl-org">BUET and multi-institutional teams</div>
-        <div class="tl-desc">
-          <ul>
-            <li>Co-author on work examining excess emergency vehicle travel time and structural station inefficiency in Dhaka using OLS interaction models and K-means clustering in stochastic mixed-traffic networks.</li>
-            <li>Contribution to systematic literature synthesis on Hybrid Choice Models in transportation, linking latent psychological constructs with discrete choice frameworks.</li>
-            <li>Curriculum benchmarking of leading U.S. civil engineering programs (UC Berkeley, UIUC, Georgia Tech, Stanford, UT Austin) against BUET’s structure for undergraduate syllabus upgradation.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+                <!-- Conference Proceedings -->
+                <div class="glass-card pub-card" style="border-left-color: var(--accent-cyan);">
+                    <span class="pub-status status-conf">Conference Proceedings (ICCE 2026)</span>
+                    <h3 class="pub-title">Emergency Response & Service Network Efficiency in Dhaka</h3>
+                    <p class="pub-authors">Co-Author | International Conference on Civil Engineering (ICCE 2026)</p>
+                    <ul style="color: var(--text-secondary); margin-left: 20px; font-size: 0.95rem; margin-top: 8px;">
+                        <li>Diagnosing Fire Station Operational Inefficiency Through K-Means Clustering & Excess Travel Time Analysis.</li>
+                        <li>Quantifying On-Scene Time Cost from Staffing & Equipment Constraints in Dhaka's Fire Service.</li>
+                    </ul>
+                </div>
 
-  <!-- RESEARCH -->
-  <section id="research">
-    <div class="reveal">
-      <p class="section-label">Research</p>
-      <h2 class="section-title">Selected research themes</h2>
-      <p class="section-intro">Work that connects rigorous statistical and spatial methods with real operational and policy questions in developing-country and mixed-traffic contexts.</p>
-    </div>
-    <div class="research-grid reveal">
-      <div class="card research-card">
-        <span class="rc-tag">Ongoing M.Sc.</span>
-        <h3>Freight Trip Generation (FTG) Models & Sustainable Transportation</h3>
-        <p>Data-driven analysis and modeling of freight demand with an emphasis on strategies that support efficient and environmentally responsible freight and urban mobility planning at BUET.</p>
-      </div>
-      <div class="card research-card">
-        <span class="rc-tag">Undergraduate Thesis</span>
-        <h3>Traditional Travel Demand Model — Khulna Metropolitan City</h3>
-        <p>Collaborative development of a comprehensive TDM for Khulna through field surveys, stakeholder consultations, systematic data collection, statistical analysis, and modeling—strengthening expertise applicable to real-world infrastructure projects.</p>
-      </div>
-      <div class="card research-card">
-        <span class="rc-tag">Collaborative</span>
-        <h3>Excess Emergency Vehicle Travel Time & Station Inefficiency (Dhaka)</h3>
-        <p>Two-level framework combining multi-interaction OLS and K-means clustering to identify overloaded fire stations and compounding drivers of excess travel time in a stochastic mixed-traffic network without priority protocols.</p>
-      </div>
-      <div class="card research-card">
-        <span class="rc-tag">Literature Synthesis</span>
-        <h3>Hybrid Choice Models in Transportation</h3>
-        <p>Systematic review synthesizing the development, applications, and methodological trajectory of HCMs—linking latent attitudes and perceptions with discrete choice models for more behaviorally realistic policy analysis.</p>
-      </div>
-    </div>
-  </section>
+            </div>
+        </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="reveal">
-      <p class="section-label">Technical Skills</p>
-      <h2 class="section-title">Tools I work with</h2>
-    </div>
-    <div class="skills-grid reveal">
-      <div class="card skill-group">
-        <h4>Design & Drafting</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">AutoCAD</span>
-          <span class="skill-tag">ETABS</span>
-        </div>
-      </div>
-      <div class="card skill-group">
-        <h4>GIS & Spatial Analysis</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">ArcGIS</span>
-        </div>
-      </div>
-      <div class="card skill-group">
-        <h4>Modeling & Simulation</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">MATLAB</span>
-          <span class="skill-tag">R</span>
-          <span class="skill-tag">PTV VISSIM</span>
-        </div>
-      </div>
-      <div class="card skill-group">
-        <h4>Programming & Analysis</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">C Programming</span>
-          <span class="skill-tag">Advanced Excel</span>
-          <span class="skill-tag">Microsoft Office Suite</span>
-        </div>
-      </div>
-      <div class="card skill-group">
-        <h4>Languages</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">English (Professional)</span>
-          <span class="skill-tag">Bengali (Native)</span>
-        </div>
-      </div>
-      <div class="card skill-group">
-        <h4>Additional</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Technical Communication</span>
-          <span class="skill-tag">Field Research</span>
-          <span class="skill-tag">Stakeholder Engagement</span>
-        </div>
-      </div>
-    </div>
-  </section>
+        <!-- Education & Experience Grid -->
+        <section id="experience">
+            <div class="section-header">
+                <div class="section-subtitle">// Timeline</div>
+                <h2 class="section-title">Education & Academic Roles</h2>
+            </div>
+            
+            <div class="timeline-grid">
+                
+                <!-- Education Column -->
+                <div class="glass-card">
+                    <h3 style="font-size: 1.4rem; color: var(--accent-cyan); margin-bottom: 24px;">
+                        <i class="fa-solid fa-graduation-cap"></i> Academic Qualifications
+                    </h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">Ongoing | BUET, Dhaka</div>
+                        <div class="timeline-title">M.Sc. in Transportation Engineering</div>
+                        <div class="timeline-sub">Bangladesh University of Engineering and Technology</div>
+                        <div class="timeline-detail">Coursework Completed (CGPA: 3.42/4.00) | Thesis: Establishment-Level Freight Trip Generation (FTG) Modeling in Dhaka under Dr. Sk. Md. Mashrur. Medium of Instruction: English.</div>
+                    </div>
 
-  <!-- GOALS -->
-  <section id="goals">
-    <div class="reveal">
-      <p class="section-label">Future Goals</p>
-      <h2 class="section-title">Where I am headed</h2>
-      <p class="section-intro">I am looking for roles and collaborations where academic rigor and field experience translate into infrastructure and mobility systems that work better for people and cities.</p>
-    </div>
-    <div class="goals-list reveal">
-      <div class="card goal-item">
-        <div class="goal-icon">🚇</div>
-        <div>
-          <h4>Meaningful work in civil & transportation engineering</h4>
-          <p>Contribute to projects that improve infrastructure and urban transport systems in practical, environmentally responsible ways—especially in data-scarce and rapidly urbanizing contexts.</p>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Graduated March 2024 | GSTU</div>
+                        <div class="timeline-title">B.Sc. in Civil Engineering</div>
+                        <div class="timeline-sub">Gopalganj Science and Technology University (formerly BSMRSTU)</div>
+                        <div class="timeline-detail">CGPA: 3.53/4.00 | Major: Transportation Engineering. Thesis: Development of a Traditional Travel Demand Model in Khulna Metropolitan City.</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">2017 & 2015 | Jessore Board</div>
+                        <div class="timeline-title">HSC & SSC (Science)</div>
+                        <div class="timeline-sub">Govt. M. M. City College & Aga Khan Sec. School</div>
+                        <div class="timeline-detail">GPA: 5.00 / 5.00 (Both Examinations)</div>
+                    </div>
+                </div>
+
+                <!-- Experience Column -->
+                <div class="glass-card">
+                    <h3 style="font-size: 1.4rem; color: var(--accent-emerald); margin-bottom: 24px;">
+                        <i class="fa-solid fa-briefcase"></i> Professional & Research Roles
+                    </h3>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">Dec 2025 — Present</div>
+                        <div class="timeline-title">Teaching Assistant (TA)</div>
+                        <div class="timeline-sub">Department of Civil Engineering, BUET</div>
+                        <div class="timeline-detail">Assisting undergraduate & postgraduate transportation and civil engineering courses, lab evaluation, and research guidance.</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">April 2024 — May 2025</div>
+                        <div class="timeline-title">Distribution & Logistics Manager</div>
+                        <div class="timeline-sub">Maheera Enterprise (Pepsi Distributor, Khulna)</div>
+                        <div class="timeline-detail">Managed city-wide delivery route planning, shipment fleet allocation, inventory logistics, and spatial supply optimization.</div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="skills">
+            <div class="section-header">
+                <div class="section-subtitle">// Technical Toolkit</div>
+                <h2 class="section-title">Software, Modeling & Analysis</h2>
+            </div>
+            
+            <div class="glass-card skills-grid">
+                
+                <div class="skill-cat">
+                    <h4><i class="fa-solid fa-microchip"></i> Transport Modeling</h4>
+                    <div class="tag-cloud">
+                        <span class="tag">PTV VISSIM</span>
+                        <span class="tag">Travel Demand Models</span>
+                        <span class="tag">Discrete Choice (MNL/Mixed)</span>
+                        <span class="tag">FTG Modeling</span>
+                        <span class="tag">OD Matrix Generation</span>
+                    </div>
+                </div>
+
+                <div class="skill-cat">
+                    <h4><i class="fa-solid fa-map-location-dot"></i> GIS & Spatial Analysis</h4>
+                    <div class="tag-cloud">
+                        <span class="tag">QGIS</span>
+                        <span class="tag">OSRM Routing API</span>
+                        <span class="tag">GeoJSON / Shapefiles</span>
+                        <span class="tag">Voronoi Tessellations</span>
+                        <span class="tag">Spatial Accessibility</span>
+                    </div>
+                </div>
+
+                <div class="skill-cat">
+                    <h4><i class="fa-solid fa-code"></i> Programming & Stats</h4>
+                    <div class="tag-cloud">
+                        <span class="tag">R (EFA & Econometrics)</span>
+                        <span class="tag">Python (GeoPandas/Shapely)</span>
+                        <span class="tag">MATLAB</span>
+                        <span class="tag">SHAP Interpretability</span>
+                        <span class="tag">Advanced Excel</span>
+                    </div>
+                </div>
+
+                <div class="skill-cat">
+                    <h4><i class="fa-solid fa-drafting-compass"></i> Engineering & CAD</h4>
+                    <div class="tag-cloud">
+                        <span class="tag">AutoCAD</span>
+                        <span class="tag">ETABS</span>
+                        <span class="tag">draw.io Diagrams</span>
+                        <span class="tag">Technical Writing</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Academic References -->
+        <section id="references">
+            <div class="section-header">
+                <div class="section-subtitle">// Endorsements</div>
+                <h2 class="section-title">Academic References</h2>
+            </div>
+
+            <div class="timeline-grid">
+                <div class="glass-card">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 6px;">Dr. Sk. Md. Mashrur</h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 12px;">Assistant Professor</p>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Department of Civil Engineering<br>Bangladesh University of Engineering and Technology (BUET)</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 12px;"><i class="fa-solid fa-envelope"></i> sm_mashrur@ce.buet.ac.bd</p>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 6px;">Md. Ebrahim Shaik</h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 12px;">Assistant Professor</p>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Department of Civil Engineering<br>Gopalganj Science and Technology University (GSTU)</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 12px;"><i class="fa-solid fa-envelope"></i> ebrahim.ce@gstu.edu.bd</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/hspolok-design" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/md-hamim-sheikh-polok-b960b7194/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:hamimsheikhpolok@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+            <p>&copy; 2026 Md Hamim Sheikh Polok. Designed for Transportation Systems Research & Mobility Analytics.</p>
         </div>
-      </div>
-      <div class="card goal-item">
-        <div class="goal-icon">📊</div>
-        <div>
-          <h4>Advance freight and demand modeling research</h4>
-          <p>Deepen expertise in freight trip generation, travel demand modeling, and hybrid behavioral frameworks so that policy and investment decisions rest on stronger evidence.</p>
-        </div>
-      </div>
-      <div class="card goal-item">
-        <div class="goal-icon">🌍</div>
-        <div>
-          <h4>Grow professionally while delivering impact</h4>
-          <p>Build a career that combines teaching, research, and applied practice—working on solutions that make a genuine difference in how cities and communities move and develop.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact-section">
-    <div class="reveal">
-      <p class="section-label">Contact</p>
-      <h2 class="section-title">Let’s connect</h2>
-      <p class="section-intro" style="margin-left:auto;margin-right:auto;">
-        Open to research collaboration, teaching and industry roles in transportation and civil engineering, and conversations about sustainable mobility in mixed-traffic cities.
-      </p>
-      <div class="contact-links">
-        <a class="contact-link" href="mailto:hamimsheikhpolok@gmail.com">
-          <span>✉</span> Send a mail 
-        </a>
-        <a class="contact-link" href="https://www.facebook.com/share/1BBde5EtGp/" target="_blank" rel="noopener">
-          <span>ⓕ</span> Hamim Sheikh Polok
-        </a>
-        <a class="contact-link" href="https://www.linkedin.com/in/hamimsheikhpolok" target="_blank" rel="noopener">
-          <span>in</span> LinkedIn
-        </a>
-      </div>
-      <p style="margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem;">
-        Dhaka-1000, Bangladesh
-      </p>
-    </div>
-  </section>
+    <!-- Interactive Background Canvas Script (Transportation Components Animation) -->
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
 
-  <footer>
-    <p>© 2026 Md Hamim Sheikh Polok · Portfolio crafted with care</p>
-  </footer>
+        let width, height;
+        let nodes = [];
+        let particles = [];
 
-  <script>
-    // Typing effect
-    const phrases = [
-      "Civil & Transportation Engineer",
-      "Teaching Assistant at BUET",
-      "Freight Trip Generation Research",
-      "Sustainable Urban Mobility"
-    ];
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    const el = document.getElementById("typing");
-
-    function type() {
-      const current = phrases[phraseIndex];
-      if (!deleting) {
-        el.textContent = current.slice(0, charIndex + 1);
-        charIndex++;
-        if (charIndex === current.length) {
-          deleting = true;
-          setTimeout(type, 2200);
-          return;
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
         }
-      } else {
-        el.textContent = current.slice(0, charIndex - 1);
-        charIndex--;
-        if (charIndex === 0) {
-          deleting = false;
-          phraseIndex = (phraseIndex + 1) % phrases.length;
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Node class representing Transportation Intersections/Centroids
+        class Node {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = Math.random() * 2 + 1.5;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#0ea5e9';
+                ctx.fill();
+            }
         }
-      }
-      setTimeout(type, deleting ? 40 : 70);
-    }
-    type();
 
-    // Nav scroll
-    const nav = document.getElementById("nav");
-    window.addEventListener("scroll", () => {
-      nav.classList.toggle("scrolled", window.scrollY > 40);
-    });
+        // Vehicle / Flow Particle moving along network edges
+        class TransitParticle {
+            constructor(nodeA, nodeB) {
+                this.nodeA = nodeA;
+                this.nodeB = nodeB;
+                this.progress = Math.random();
+                this.speed = Math.random() * 0.003 + 0.001;
+            }
 
-    // Mobile nav toggle
-    const navToggle = document.getElementById("navToggle");
-    const navLinks = document.getElementById("navLinks");
-    const navBackdrop = document.getElementById("navBackdrop");
+            update() {
+                this.progress += this.speed;
+                if (this.progress >= 1) {
+                    this.progress = 0;
+                }
+            }
 
-    function closeMobileNav() {
-      navToggle.classList.remove("active");
-      navLinks.classList.remove("open");
-      navBackdrop.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-    }
-    function openMobileNav() {
-      navToggle.classList.add("active");
-      navLinks.classList.add("open");
-      navBackdrop.classList.add("open");
-      navToggle.setAttribute("aria-expanded", "true");
-      document.body.style.overflow = "hidden";
-    }
-    navToggle.addEventListener("click", () => {
-      navLinks.classList.contains("open") ? closeMobileNav() : openMobileNav();
-    });
-    navBackdrop.addEventListener("click", closeMobileNav);
-    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMobileNav));
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 860) closeMobileNav();
-    });
+            draw() {
+                const x = this.nodeA.x + (this.nodeB.x - this.nodeA.x) * this.progress;
+                const y = this.nodeA.y + (this.nodeB.y - this.nodeA.y) * this.progress;
 
-    // Reveal on scroll
-    const reveals = document.querySelectorAll(".reveal");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    reveals.forEach((r) => observer.observe(r));
-  </script>
+                ctx.beginPath();
+                ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#10b981';
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = '#10b981';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        // Initialize Nodes & Traffic Links
+        const nodeCount = Math.floor(window.innerWidth / 30);
+        for (let i = 0; i < nodeCount; i++) {
+            nodes.push(new Node());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw Road Network Links between Nodes
+            for (let i = 0; i < nodes.length; i++) {
+                nodes[i].update();
+                nodes[i].draw();
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 160) {
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.strokeStyle = `rgba(14, 165, 233, ${1 - dist / 160 * 0.85})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+
+                        // Dynamic Flow Particles
+                        if (Math.random() < 0.002) {
+                            particles.push(new TransitParticle(nodes[i], nodes[j]));
+                        }
+                    }
+                }
+            }
+
+            // Update & Render Moving Transit Vehicles
+            for (let k = particles.length - 1; k >= 0; k--) {
+                particles[k].update();
+                particles[k].draw();
+                if (particles.length > 40) {
+                    particles.shift();
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
 </body>
 </html>
