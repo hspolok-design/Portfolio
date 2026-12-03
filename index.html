@@ -222,6 +222,9 @@
   /* Faded by default so the profile stays the focus; a chosen mode lights back up */
   .city > *:not(.city-tip) { opacity: .32; filter: saturate(.65) brightness(.9); transition: opacity .5s, filter .5s; }
   .city.focused > .veh:not(.dim) { opacity: .95; filter: none; }
+  .city > .busstop { opacity: .55; filter: saturate(.85); }          /* bus stand stays clear of the faded scenery */
+  .city > .park-trees { opacity: .22; }
+  .city.focused > .busstop { opacity: .3; }
   .layer { position: absolute; left: 0; right: 0; }
   .px { position: absolute; bottom: 0; }
 
@@ -244,9 +247,9 @@
     background: repeating-linear-gradient(90deg, transparent 0 calc(116px * var(--u)), #1A2D4A calc(116px * var(--u)) calc(126px * var(--u)));
   }
   .station { left: 40%; bottom: calc(210px * var(--u)); height: calc(60px * var(--u)); z-index: 5; }
-  .trees {
-    bottom: calc(158px * var(--u)); height: calc(48px * var(--u)); z-index: 7;
-    background: url("assets/city/trees.svg") repeat-x left bottom / auto 100%;
+  .park-trees {   /* pocket parks in the gaps between buildings; same tile size as the skyline so they line up */
+    bottom: calc(160px * var(--u)); height: calc(200px * var(--u)); z-index: 3;
+    background: url("assets/city/park-trees.svg") repeat-x left bottom / auto 100%;
   }
   .sidewalk { bottom: calc(148px * var(--u)); height: calc(12px * var(--u)); background: #22344F; border-top: 1px solid #2E4566; z-index: 8; }
   .road {
@@ -610,10 +613,10 @@
       <img class="px turbine scenery" src="assets/city/wind-turbine.svg" alt="" style="left:86%; height:calc(118px * var(--u))">
       <img class="px turbine scenery" src="assets/city/wind-turbine.svg" alt="" style="left:93%; height:calc(96px * var(--u))">
       <div class="layer skyline scenery"></div>
+      <div class="layer park-trees scenery"></div>
       <div class="layer viaduct-piers scenery"></div>
       <img class="px station scenery" id="station" src="assets/city/metro-station.svg" alt="">
       <div class="layer viaduct scenery"></div>
-      <div class="layer trees scenery"></div>
       <div class="layer sidewalk"></div>
       <div class="layer road"></div>
       <div class="layer buffer"></div>
